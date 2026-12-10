@@ -1,12 +1,26 @@
 import { useEffect, useRef, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, animate } from "framer-motion";
-import { useRouter } from "@/router/router";
+import { Link, useRouter } from "@/router/router";
 import { BackButton } from "@/components/BackButton";
 import { NavMenuItem, type NavMenuItemData } from "@/components/NavMenuItem";
+import { Film, Pencil } from "@/components/svg";
 const Galaxy = lazy(() => import("@/components/reactbits/Galaxy"));
-import { buildTalks } from "./talks/talks";
+import { buildTalks, type Talk } from "./talks/talks";
 import type { PageProps } from "./types";
+
+// Sized to the menu text (3vw) so the glyph reads as part of the line.
+const ICON_CLASS = "mr-[1.2vw] size-[3vw]";
+// Phone rows wrap, so the glyph is sized in em and nudged onto the first line.
+const MOBILE_ICON_CLASS = "mt-[0.1em] size-[1.15em] shrink-0";
+
+/** Film strip for a recorded talk, pencil for a written piece. */
+const TalkIcon = ({ talk, className }: { talk: Talk; className: string }) =>
+  talk.videoSrc ? (
+    <Film aria-hidden="true" className={className} />
+  ) : (
+    <Pencil aria-hidden="true" className={className} />
+  );
 
 /**
  * Talks page (cube "bottom" face). A vertical menu of talks and articles over
@@ -37,10 +51,12 @@ export function TalksPage(_props: PageProps) {
     return () => controls.stop();
   }, [diving]);
 
-  const items: NavMenuItemData[] = buildTalks(t).map((talk) => ({
+  const talks = buildTalks(t);
+  const items: NavMenuItemData[] = talks.map((talk) => ({
     first: talk.navTitle,
     second: talk.navTitle,
     href: `/talks/${talk.slug}`,
+    icon: <TalkIcon talk={talk} className={ICON_CLASS} />,
   }));
 
   return (
@@ -68,11 +84,29 @@ export function TalksPage(_props: PageProps) {
         transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}
         style={{ transformOrigin: "center center" }}
       >
-        <h1 className="font-russo px-[clamp(24px,8vw,114px)] pt-12 text-[clamp(28px,5vw,44px)]">
+        <h1 className="font-russo px-[clamp(24px,8vw,114px)] pt-12 text-[clamp(28px,5vw,44px)] max-sm:pr-36">
           {t("talks.title")}
         </h1>
 
-        <nav className="flex flex-1 flex-col items-start justify-center gap-1 pl-[clamp(24px,8vw,114px)]">
+        {/* Phones: the single-line 3vw menu is unreadably small and can't
+            wrap, so show plain rows at a fixed size instead. */}
+        <nav className="flex flex-1 flex-col justify-center gap-1 px-[clamp(24px,8vw,114px)] py-8 sm:hidden">
+          {talks.map((talk, index) => (
+            <Link
+              key={talk.slug}
+              to={`/talks/${talk.slug}`}
+              className="font-russo text-shadow flex items-start gap-3 py-3 text-[19px] leading-snug text-white opacity-0 shadow-black transition-colors duration-300 focus-visible:text-yellow-400 focus-visible:outline-none active:text-yellow-400"
+              style={{
+                animation: `slideText 0.5s forwards ${0.3 + index * 0.15}s`,
+              }}
+            >
+              <TalkIcon talk={talk} className={MOBILE_ICON_CLASS} />
+              <span>{talk.navTitle}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <nav className="hidden flex-1 flex-col items-start justify-center gap-1 pl-[clamp(24px,8vw,114px)] sm:flex">
           {items.map((item, index) => (
             <NavMenuItem
               key={item.href}

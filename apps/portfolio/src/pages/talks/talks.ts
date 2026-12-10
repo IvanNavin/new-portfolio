@@ -20,11 +20,11 @@ export type Talk = {
 
 /** Detail routes live at /talks/<slug>. */
 export const TALK_SLUGS = [
-  "accessibility",
-  "regexp",
-  "jest",
-  "type-vs-interface",
   "eslint-ai-review",
+  "type-vs-interface",
+  "jest",
+  "regexp",
+  "accessibility",
 ] as const;
 
 export type TalkSlug = (typeof TALK_SLUGS)[number];
@@ -33,21 +33,58 @@ export const isTalkSlug = (s: string): s is TalkSlug =>
   (TALK_SLUGS as readonly string[]).includes(s);
 
 /**
- * Talks and articles, in menu order. Built with `t` so the titles/labels stay
- * localized; static URLs are inlined.
+ * Talks and articles in menu order, newest first. Built with `t` so the
+ * titles/labels stay localized; static URLs are inlined.
  */
 export function buildTalks(t: TFunction): Talk[] {
   return [
     {
-      slug: "accessibility",
-      navTitle: t("talks.accessibility"),
-      title: t("accessibility.title"),
-      videoSrc: "https://www.youtube.com/embed/c1W9u6SN2Cw",
-      heading: t("accessibility.linkName"),
+      slug: "eslint-ai-review",
+      navTitle: t("talks.eslintAiReview"),
+      title: t("eslintAiReview.title"),
+      summary: t("eslintAiReview.summary"),
+      heading: t("eslintAiReview.linkName"),
       links: [
         {
-          href: "https://developing-accessible-interfaces.netlify.app/",
-          label: "https://developing-accessible-interfaces.netlify.app/",
+          href: "https://dev.to/ivan_holovko_d204f25cb046/how-i-use-eslint-to-make-ai-generated-react-code-easier-to-review-2npi",
+          label: t("eslintAiReview.readOnDev"),
+        },
+        {
+          href: "https://www.npmjs.com/package/eslint-plugin-hook-order",
+          label: "eslint-plugin-hook-order (npm)",
+        },
+      ],
+    },
+    {
+      slug: "type-vs-interface",
+      navTitle: "Type vs Interface",
+      title: t("types.title"),
+      videoSrc: "https://www.youtube.com/embed/k8V4Q1MGwro",
+      links: [
+        {
+          href: "https://type-vs-interface.vercel.app/",
+          label: "https://type-vs-interface.vercel.app/",
+        },
+      ],
+    },
+    {
+      slug: "jest",
+      navTitle: t("talks.testingWithJest"),
+      title: t("jest.title"),
+      videoSrc: "https://www.youtube.com/embed/5I-ieBMWElA",
+      heading: t("jest.usefulLinks"),
+      links: [
+        {
+          href: "https://jestjs.io/docs/getting-started",
+          label: "Jest documentation",
+        },
+        {
+          href: "https://testing-playground.com/",
+          label: "Testing playground",
+        },
+        {
+          href: "https://docs.google.com/presentation/d/1xImjqRFFIQHXt2sgdj5Eiw-RhWTfdbyMM3dgAiNn9RY/edit?usp=sharing",
+          label: "Presentation slides",
         },
       ],
     },
@@ -75,53 +112,15 @@ export function buildTalks(t: TFunction): Talk[] {
       ],
     },
     {
-      slug: "jest",
-      navTitle: t("talks.testingWithJest"),
-      title: t("jest.title"),
-      videoSrc: "https://www.youtube.com/embed/5I-ieBMWElA",
-      heading: t("jest.usefulLinks"),
+      slug: "accessibility",
+      navTitle: t("talks.accessibility"),
+      title: t("accessibility.title"),
+      videoSrc: "https://www.youtube.com/embed/c1W9u6SN2Cw",
+      heading: t("accessibility.linkName"),
       links: [
         {
-          href: "https://jestjs.io/docs/getting-started",
-          label: "Jest documentation",
-        },
-        {
-          href: "https://testing-playground.com/",
-          label: "Testing playground",
-        },
-        {
-          href: "https://docs.google.com/presentation/d/1xImjqRFFIQHXt2sgdj5Eiw-RhWTfdbyMM3dgAiNn9RY/edit?usp=sharing",
-          label: "Presentation slides",
-        },
-      ],
-    },
-    {
-      slug: "type-vs-interface",
-      navTitle: "Type vs Interface",
-      title: t("types.title"),
-      videoSrc: "https://www.youtube.com/embed/k8V4Q1MGwro",
-      links: [
-        {
-          href: "https://type-vs-interface.vercel.app/",
-          label: "https://type-vs-interface.vercel.app/",
-        },
-      ],
-    },
-    {
-      slug: "eslint-ai-review",
-      navTitle: t("talks.eslintAiReview"),
-      title:
-        "How I Use ESLint to Make AI-Generated React Code Easier to Review",
-      summary: t("eslintAiReview.summary"),
-      heading: t("eslintAiReview.linkName"),
-      links: [
-        {
-          href: "https://dev.to/ivan_holovko_d204f25cb046/how-i-use-eslint-to-make-ai-generated-react-code-easier-to-review-2npi",
-          label: t("eslintAiReview.readOnDev"),
-        },
-        {
-          href: "https://www.npmjs.com/package/eslint-plugin-hook-order",
-          label: "eslint-plugin-hook-order (npm)",
+          href: "https://developing-accessible-interfaces.netlify.app/",
+          label: "https://developing-accessible-interfaces.netlify.app/",
         },
       ],
     },

@@ -5,3 +5,5 @@ export { EmptyGear } from "./EmptyGear";
 export { Mail } from "./Mail";
 export { LinkedIn } from "./LinkedIn";
 export { GitHub } from "./GitHub";
+export { Film } from "./Film";
+export { Pencil } from "./Pencil";
