@@ -9,8 +9,8 @@ import { buildTalks } from "./talks/talks";
 import type { PageProps } from "./types";
 
 /**
- * Talks page (cube "bottom" face). A vertical menu of the four talks over the
- * Galaxy background (reactbits). Opening a talk dives "into the depths": the
+ * Talks page (cube "bottom" face). A vertical menu of talks and articles over
+ * the Galaxy background (reactbits). Opening one dives "into the depths": the
  * starfield warps to hyperspace and the menu flies past the camera while the
  * detail overlay emerges from the centre.
  */

@@ -120,6 +120,11 @@
     "intro": "Wähl einen Slot oder schreib mir direkt — wie's dir lieber ist.",
     "sayHi": "Let's work together"
   },
+  "eslintAiReview": {
+    "linkName": "Artikel lesen",
+    "readOnDev": "Vollständiger Artikel auf DEV Community (auf Englisch)",
+    "summary": "Ein KI-Agent kann ein Feature korrekt umsetzen, und trotzdem muss der Reviewer in der Komponente suchen, wo der State liegt und wo ein Effekt hinzugekommen ist. Ich habe eslint-plugin-hook-order gebaut, damit jede React-Komponente dieselbe Form hat: State und Refs oben, Effekte unten. Die Regel liegt in der ESLint-Konfiguration des Repos, also führt der Agent Lint aus, liest die Warnung und korrigiert die Reihenfolge, bevor ich den PR reviewe."
+  },
   "jest": {
     "title": "Testen mit Jest und Testing Library",
     "usefulLinks": "Nützliche Links"
@@ -143,10 +148,11 @@
     "myWorks": "Meine Arbeiten"
   },
   "talks": {
+    "eslintAiReview": "ESLint für KI-generierten React-Code",
     "accessibility": "Entwicklung zugänglicher Benutzeroberflächen",
     "regexp": "Habt keine Angst vor regulären Ausdrücken",
     "testingWithJest": "Testen mit Jest und Testing Library",
-    "title": "Meine Vorträge"
+    "title": "Meine Vorträge & Artikel"
   },
   "regexp": {
     "crib": "Cheat-Sheet für reguläre Ausdrücke",

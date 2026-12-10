@@ -48,7 +48,7 @@ export function TalkOverlay({ slug }: { slug: string }) {
       <BackButton text={t("main.talks")} to="/talks" />
 
       <motion.main
-        className="relative z-10 mx-auto max-w-[900px] px-6 py-24"
+        className="relative z-10 mx-auto max-w-[900px] px-6 pt-36 pb-24 sm:pt-24"
         style={{ transformOrigin: "center center" }}
         initial={{ scale: 0.5, filter: "blur(16px)" }}
         animate={{ scale: 1, filter: "blur(0px)" }}
@@ -59,7 +59,13 @@ export function TalkOverlay({ slug }: { slug: string }) {
           {talk.title}
         </h1>
 
-        <VideoFrame src={talk.videoSrc} />
+        {talk.videoSrc && <VideoFrame src={talk.videoSrc} />}
+
+        {talk.summary && (
+          <p className="font-roboto max-w-[68ch] text-[17px] leading-relaxed text-white/80">
+            {talk.summary}
+          </p>
+        )}
 
         {talk.heading && (
           <h2 className="font-russo mt-10 mb-5 text-[clamp(18px,2.6vw,28px)]">

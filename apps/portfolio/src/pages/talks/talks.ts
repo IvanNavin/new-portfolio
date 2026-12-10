@@ -9,8 +9,10 @@ export type Talk = {
   navTitle: string;
   /** Heading on the detail overlay. */
   title: string;
-  /** YouTube embed URL. */
-  videoSrc: string;
+  /** YouTube embed URL; absent for written pieces. */
+  videoSrc?: string;
+  /** Short description shown on the detail overlay. */
+  summary?: string;
   /** Optional heading above the link list. */
   heading?: string;
   links: TalkLink[];
@@ -22,6 +24,7 @@ export const TALK_SLUGS = [
   "regexp",
   "jest",
   "type-vs-interface",
+  "eslint-ai-review",
 ] as const;
 
 export type TalkSlug = (typeof TALK_SLUGS)[number];
@@ -30,8 +33,8 @@ export const isTalkSlug = (s: string): s is TalkSlug =>
   (TALK_SLUGS as readonly string[]).includes(s);
 
 /**
- * Ported from the old portfolio's four /talks/* pages. Built with `t` so the
- * titles/labels stay localized; static URLs are inlined.
+ * Talks and articles, in menu order. Built with `t` so the titles/labels stay
+ * localized; static URLs are inlined.
  */
 export function buildTalks(t: TFunction): Talk[] {
   return [
@@ -101,6 +104,24 @@ export function buildTalks(t: TFunction): Talk[] {
         {
           href: "https://type-vs-interface.vercel.app/",
           label: "https://type-vs-interface.vercel.app/",
+        },
+      ],
+    },
+    {
+      slug: "eslint-ai-review",
+      navTitle: t("talks.eslintAiReview"),
+      title:
+        "How I Use ESLint to Make AI-Generated React Code Easier to Review",
+      summary: t("eslintAiReview.summary"),
+      heading: t("eslintAiReview.linkName"),
+      links: [
+        {
+          href: "https://dev.to/ivan_holovko_d204f25cb046/how-i-use-eslint-to-make-ai-generated-react-code-easier-to-review-2npi",
+          label: t("eslintAiReview.readOnDev"),
+        },
+        {
+          href: "https://www.npmjs.com/package/eslint-plugin-hook-order",
+          label: "eslint-plugin-hook-order (npm)",
         },
       ],
     },

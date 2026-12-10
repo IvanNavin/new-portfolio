@@ -121,6 +121,11 @@
     "sayHi": "Let's work together"
   },
   "ivan": "Ivan",
+  "eslintAiReview": {
+    "linkName": "Read the article",
+    "readOnDev": "Full article on DEV Community",
+    "summary": "An AI agent can get a feature right and still leave the reviewer hunting through the component for where the state lives and where an effect was added. I built eslint-plugin-hook-order so every React component has the same shape: state and refs at the top, effects at the bottom. The rule lives in the repo's ESLint config, so the agent runs lint, reads the warning and fixes the order before I review the PR."
+  },
   "jest": {
     "title": "Testing with Jest and Testing Library",
     "usefulLinks": "Useful links"
@@ -145,10 +150,11 @@
     "myWorks": "My Works"
   },
   "talks": {
+    "eslintAiReview": "ESLint for AI-generated React code",
     "accessibility": "Development accessible interfaces️",
     "regexp": "Don't be afraid of regular expressions",
     "testingWithJest": "Testing with Jest and Testing Library",
-    "title": "Talks"
+    "title": "Talks & Articles"
   },
   "regexp": {
     "crib": "Regular Expression Cheat Sheet",
