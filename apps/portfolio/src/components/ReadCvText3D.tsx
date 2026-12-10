@@ -8,7 +8,13 @@ import * as THREE from "three";
 /** Cursor position in NDC-ish space (x: -1..1 left→right, y: -1..1 bottom→top). */
 export type Pointer = { x: number; y: number };
 
-const FONT = "/fonts/helvetiker_bold.typeface.json";
+const LATIN_FONT = "/fonts/helvetiker_bold.typeface.json";
+// Helvetiker has no Cyrillic or umlauts and renders them as "?". Droid Sans
+// (a Latin + Cyrillic subset of three's bundled copy) covers the other locales.
+const WIDE_FONT = "/fonts/droid_sans_bold.typeface.json";
+
+const fontFor = (text: string): string =>
+  /^[\x20-\x7e]*$/.test(text) ? LATIN_FONT : WIDE_FONT;
 
 // Deep extrusion so the lettering reads as a solid 3D block.
 const GLYPH = {
@@ -63,6 +69,7 @@ function Lettering({
   const fit = useRef<THREE.Group>(null); // scale + center (measured)
   const interactive = mode === "line";
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
+  const font = fontFor(text);
 
   useLayoutEffect(() => {
     const t = tilt.current;
@@ -118,7 +125,7 @@ function Lettering({
         <group rotation={[VIEW.pitch, VIEW.yaw, 0]}>
           {mode === "line" ? (
             <Center>
-              <Text3D font={FONT} {...GLYPH}>
+              <Text3D font={font} {...GLYPH}>
                 {text}
                 <Gold />
               </Text3D>
@@ -127,7 +134,7 @@ function Lettering({
             <group rotation={[0, 0, Math.PI / 4]}>
               {words.map((word, i) => (
                 <Center key={`${word}-${i}`} position={[0, (1 - i) * 1.5, 0]}>
-                  <Text3D font={FONT} {...GLYPH}>
+                  <Text3D font={font} {...GLYPH}>
                     {word}
                     <Gold />
                   </Text3D>
