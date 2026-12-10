@@ -13,6 +13,6 @@ export const CAL_ORIGIN = "https://cal.eu";
 export const CAL_EMBED_SCRIPT_SRC = "https://app.cal.eu/embed/embed.js";
 
 /** Direct contact addresses, surfaced alongside the booking CTA. */
-export const CONTACT_EMAIL = "ivan.holovko@example.com";
+export const CONTACT_EMAIL = "t0637242529@gmail.com";
 export const CONTACT_LINKEDIN = "https://www.linkedin.com/in/holovkoivan/";
 export const CONTACT_GITHUB = "https://github.com/IvanNavin";

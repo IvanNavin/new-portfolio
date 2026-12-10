@@ -58,7 +58,7 @@ export function CvPage({
               <a
                 key={c.label}
                 href={c.href}
-                target={c.href.startsWith("http") ? "_blank" : undefined}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="cv-header__contact-link"
               >

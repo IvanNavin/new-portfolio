@@ -13,7 +13,6 @@ type DirectLink = {
   key: string;
   href: string;
   label: string;
-  external: boolean;
   icon: ReactNode;
 };
 
@@ -28,21 +27,18 @@ export const ContactLinks = ({ t }: { t: TFunction }) => {
       key: "email",
       href: `mailto:${CONTACT_EMAIL}`,
       label: t("contacts.email"),
-      external: false,
       icon: <Mail width={20} height={20} />,
     },
     {
       key: "linkedin",
       href: CONTACT_LINKEDIN,
       label: "LinkedIn",
-      external: true,
       icon: <LinkedIn width={20} height={20} />,
     },
     {
       key: "github",
       href: CONTACT_GITHUB,
       label: "GitHub",
-      external: true,
       icon: <GitHub width={20} height={20} />,
     },
   ];
@@ -54,7 +50,7 @@ export const ContactLinks = ({ t }: { t: TFunction }) => {
           <Magnetic>
             <a
               href={link.href}
-              target={link.external ? "_blank" : undefined}
+              target="_blank"
               rel="noopener noreferrer"
               className={clsxm(
                 "group inline-flex items-center gap-2.5 rounded-full",
